@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyWithMe - Thời Khóa Biểu Thông Minh</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4361ee;
+            --secondary: #3a0ca3;
+            --accent: #4cc9f0;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --success: #4bb543;
+            --warning: #ffcc00;
+            --danger: #dc3545;
+            --gray: #6c757d;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: var(--dark);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            color: white;
+            animation: fadeIn 1s ease;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 10px;
+        }
+
+        .logo i {
+            font-size: 2.5rem;
+            background: white;
+            color: var(--primary);
+            padding: 10px;
+            border-radius: 50%;
+        }
+
+        .logo h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .tagline {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .app-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        @media (max-width: 900px) {
+            .app-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .card-header {
+            background: var(--primary);
+            color: white;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .card-header i {
+            font-size: 1.5rem;
+        }
+
+        .card-header h2 {
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        .card-body {
+            padding: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        input, select, textarea, button {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.2);
+        }
+
+        button {
+            background: var(--primary);
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: background 0.3s, transform 0.2s;
+        }
+
+        button:hover {
+            background: var(--secondary);
+            transform: translateY(-2px);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .btn-secondary {
+            background: var(--gray);
+        }
+
+        .btn-secondary:hover {
+            background: #5a6268;
+        }
+
+        .btn-success {
+            background: var(--success);
+        }
+
+        .btn-success:hover {
+            background: #3d9436;
+        }
+
+        .btn-danger {
+            background: var(--danger);
+        }
+
+        .btn-danger:hover {
+            background: #c82333;
+        }
+
+        .input-hint {
+            font-size: 0.85rem;
+            color: var(--gray);
+            margin-top: 5px;
+        }
+
+        .tabs {
+            display: flex;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .tab {
+            padding: 12px 25px;
+            cursor: pointer;
+            font-weight: 600;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .tab.active {
+            color: var(--primary);
+            border-bottom: 3px solid var(--primary);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .schedule-item {
+            background: white;
+            border-left: 5px solid var(--primary);
+            padding: 18px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: transform 0.2s;
+        }
+
+        .schedule-item:hover {
+            transform: translateX(5px);
+        }
+
+        .schedule-item .subject {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--dark);
+        }
+
+        .schedule-item .time {
+            color: var(--gray);
+            margin-top: 5px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .schedule-item .actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .schedule-item .actions button {
+            width: auto;
+            padding: 8px 12px;
+            font-size: 14px;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--gray);
+        }
+
+        .empty-state i {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            color: #dee2e6;
+        }
+
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 20px;
+            background: var(--success);
+            color: white;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            display: none;
+            z-index: 1000;
+            animation: slideInRight 0.5s ease;
+        }
+
+        .notification.error {
+            background: var(--danger);
+        }
+
+        .user-info {
+            text-align: right;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #e9ecef;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .current-user {
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .quick-input-example {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 10px;
+            font-family: monospace;
+            font-size: 14px;
+            white-space: pre-wrap;
+            border-left: 3px solid var(--accent);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideInRight {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        footer {
+            text-align: center;
+            color: white;
+            margin-top: 40px;
+            padding: 20px;
+            opacity: 0.8;
+            font-size: 0.9rem;
+        }
+
+        .mode-toggle {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: white;
+            color: var(--dark);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            cursor: pointer;
+            z-index: 100;
+            transition: all 0.3s;
+        }
+
+        .mode-toggle:hover {
+            transform: rotate(30deg);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <h1>StudyWithMe</h1>
+            </div>
+            <p class="tagline">Thời khóa biểu thông minh - Nhắc bạn học tập, không bỏ lỡ bất kỳ buổi học nào!</p>
+        </header>
+
+        <section class="user-info">
+            <div class="current-user">Chào mừng đến với StudyWithMe!</div>
+            <button id="logoutBtn" class="btn-secondary" style="width: auto; padding: 8px 15px;">
+                <i class="fas fa-sign-out-alt"></i> Đăng xuất
+            </button>
+        </section>
+
+        <div class="app-container">
+            <div class="card">
+                <div class="card-header">
+                    <i class="fas fa-plus-circle"></i>
+                    <h2>Thêm Môn Học Mới</h2>
+                </div>
+                <div class="card-body">
+                    <div class="tabs">
+                        <div class="tab active" data-tab="single">Thêm từng môn</div>
+                        <div class="tab" data-tab="quick">Nhập nhanh</div>
+                    </div>
+
+                    <div class="tab-content active" id="single-tab">
+                        <div class="form-group">
+                            <label for="subject">Tên môn học</label>
+                            <input type="text" id="subject" placeholder="Ví dụ: Toán, Lý, Hóa...">
+                        </div>
+                        <div class="form-group">
+                            <label for="day">Ngày trong tuần</label>
+                            <select id="day">
+                                <option value="Thứ 2">Thứ 2</option>
+                                <option value="Thứ 3">Thứ 3</option>
+                                <option value="Thứ 4">Thứ 4</option>
+                                <option value="Thứ 5">Thứ 5</option>
+                                <option value="Thứ 6">Thứ 6</option>
+                                <option value="Thứ 7">Thứ 7</option>
+                                <option value="Chủ nhật">Chủ nhật</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="startTime">Giờ bắt đầu</label>
+                            <input type="time" id="startTime">
+                        </div>
+                        <div class="form-group">
+                            <label for="endTime">Giờ kết thúc</label>
+                            <input type="time" id="endTime">
+                        </div>
+                        <button id="addScheduleBtn">
+                            <i class="fas fa-plus"></i> Thêm vào thời khóa biểu
+                        </button>
+                    </div>
+
+                    <div class="tab-content" id="quick-tab">
+                        <div class="form-group">
+                            <label for="quickInput">Nhập nhanh nhiều môn học</label>
+                            <textarea id="quickInput" rows="10" placeholder="Nhập các môn học theo định dạng:
+Môn học - Thứ - Giờ bắt đầu - Giờ kết thúc
+
+Ví dụ:
+Toán - Thứ 2 - 07:00 - 08:30
+Lý - Thứ 3 - 09:00 - 10:30
+Hóa - Thứ 4 - 13:00 - 14:30"></textarea>
+                            <div class="input-hint">Mỗi môn học trên một dòng, phân cách bằng dấu gạch ngang (-)</div>
+                        </div>
+                        <button id="quickAddBtn" class="btn-success">
+                            <i class="fas fa-bolt"></i> Thêm nhanh
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <i class="fas fa-calendar-alt"></i>
+                    <h2>Thời Khóa Biểu Của Bạn</h2>
+                </div>
+                <div class="card-body">
+                    <div id="scheduleItems">
+                        <!-- Các mục thời khóa biểu sẽ được thêm ở đây bằng JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <i class="fas fa-bell"></i>
+                <h2>Cài Đặt Thông Báo</h2>
+            </div>
+            <div class="card-body">
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" id="browserNotifications" checked>
+                        Cho phép thông báo trên trình duyệt
+                    </label>
+                </div>
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" id="soundNotifications">
+                        Phát âm thanh khi thông báo
+                    </label>
+                </div>
+                <button id="testNotificationBtn" class="btn-secondary">
+                    <i class="fas fa-bell"></i> Kiểm tra thông báo
+                </button>
+            </div>
+        </div>
+
+        <footer>
+            <p>StudyWithMe &copy; 2023 - Đồng hành cùng bạn trên con đường học tập</p>
+        </footer>
+    </div>
+
+    <div class="notification" id="notification">
+        <!-- Nội dung thông báo sẽ được hiển thị ở đây -->
+    </div>
+
+    <script>
+        // Lưu trữ dữ liệu
+        let schedules = JSON.parse(localStorage.getItem('studyWithMeSchedules')) || [];
+        let notificationCheckInterval;
+
+        // DOM Elements
+        const tabs = document.querySelectorAll('.tab');
+        const tabContents = document.querySelectorAll('.tab-content');
+        const addScheduleBtn = document.getElementById('addScheduleBtn');
+        const quickAddBtn = document.getElementById('quickAddBtn');
+        const scheduleItems = document.getElementById('scheduleItems');
+        const notification = document.getElementById('notification');
+        const testNotificationBtn = document.getElementById('testNotificationBtn');
+        const logoutBtn = document.getElementById('logoutBtn');
+
+        // Đăng ký sự kiện
+        tabs.forEach(tab => {
+            tab.addEventListener('click', switchTab);
+        });
+        addScheduleBtn.addEventListener('click', addSchedule);
+        quickAddBtn.addEventListener('click', quickAddSchedules);
+        testNotificationBtn.addEventListener('click', testNotification);
+        logoutBtn.addEventListener('click', handleLogout);
+
+        // Tải dữ liệu khi trang được tải
+        document.addEventListener('DOMContentLoaded', function() {
+            loadSchedules();
+            startNotificationChecker();
+            
+            // Yêu cầu quyền thông báo
+            if ("Notification" in window && Notification.permission === "default") {
+                Notification.requestPermission();
+            }
+        });
+
+        // Hàm chuyển tab
+        function switchTab(e) {
+            const tabId = e.target.getAttribute('data-tab');
+            
+            tabs.forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            tabContents.forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            e.target.classList.add('active');
+            document.getElementById(`${tabId}-tab`).classList.add('active');
+        }
+
+        // Hàm thêm lịch học (từng môn)
+        function addSchedule() {
+            const subject = document.getElementById('subject').value;
+            const day = document.getElementById('day').value;
+            const startTime = document.getElementById('startTime').value;
+            const endTime = document.getElementById('endTime').value;
+            
+            if (!subject || !startTime || !endTime) {
+                showNotification('Vui lòng nhập đầy đủ thông tin môn học', 'error');
+                return;
+            }
+            
+            const schedule = {
+                id: Date.now(),
+                subject,
+                day,
+                startTime,
+                endTime
+            };
+            
+            schedules.push(schedule);
+            saveSchedules();
+            
+            // Xóa form nhập
+            document.getElementById('subject').value = '';
+            document.getElementById('startTime').value = '';
+            document.getElementById('endTime').value = '';
+            
+            loadSchedules();
+            showNotification('Đã thêm môn học vào thời khóa biểu');
+        }
+
+        // Hàm thêm nhanh nhiều môn học
+        function quickAddSchedules() {
+            const quickInput = document.getElementById('quickInput').value;
+            
+            if (!quickInput.trim()) {
+                showNotification('Vui lòng nhập danh sách môn học', 'error');
+                return;
+            }
+            
+            const lines = quickInput.split('\n');
+            let addedCount = 0;
+            
+            lines.forEach(line => {
+                line = line.trim();
+                if (!line) return;
+                
+                const parts = line.split('-').map(part => part.trim());
+                
+                if (parts.length === 4) {
+                    const [subject, day, startTime, endTime] = parts;
+                    
+                    if (subject && day && startTime && endTime) {
+                        const schedule = {
+                            id: Date.now() + Math.random(),
+                            subject,
+                            day,
+                            startTime,
+                            endTime
+                        };
+                        
+                        schedules.push(schedule);
+                        addedCount++;
+                    }
+                }
+            });
+            
+            if (addedCount > 0) {
+                saveSchedules();
+                loadSchedules();
+                showNotification(`Đã thêm ${addedCount} môn học vào thời khóa biểu`);
+                document.getElementById('quickInput').value = '';
+            } else {
+                showNotification('Không tìm thấy môn học hợp lệ trong định dạng đã nhập', 'error');
+            }
+        }
+
+        // Hàm xóa lịch học
+        function deleteSchedule(id) {
+            if (confirm('Bạn có chắc chắn muốn xóa môn học này?')) {
+                schedules = schedules.filter(item => item.id !== id);
+                saveSchedules();
+                loadSchedules();
+                showNotification('Đã xóa môn học');
+            }
+        }
+
+        // Hàm lưu dữ liệu
+        function saveSchedules() {
+            localStorage.setItem('studyWithMeSchedules', JSON.stringify(schedules));
+        }
+
+        // Hàm tải và hiển thị thời khóa biểu
+        function loadSchedules() {
+            if (!schedules || schedules.length === 0) {
+                scheduleItems.innerHTML = `
+                    <div class="empty-state">
+                        <i class="far fa-calendar-plus"></i>
+                        <h3>Chưa có môn học nào</h3>
+                        <p>Hãy thêm môn học đầu tiên vào thời khóa biểu của bạn!</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            // Sắp xếp thời khóa biểu theo ngày và giờ
+            const sortedSchedules = schedules.sort((a, b) => {
+                const daysOrder = {
+                    'Thứ 2': 1, 'Thứ 3': 2, 'Thứ 4': 3, 'Thứ 5': 4, 
+                    'Thứ 6': 5, 'Thứ 7': 6, 'Chủ nhật': 7
+                };
+                
+                if (daysOrder[a.day] !== daysOrder[b.day]) {
+                    return daysOrder[a.day] - daysOrder[b.day];
+                }
+                
+                return a.startTime.localeCompare(b.startTime);
+            });
+            
+            scheduleItems.innerHTML = '';
+            sortedSchedules.forEach(schedule => {
+                const scheduleElement = document.createElement('div');
+                scheduleElement.className = 'schedule-item';
+                scheduleElement.innerHTML = `
+                    <div>
+                        <div class="subject">${schedule.subject}</div>
+                        <div class="time">
+                            <i class="far fa-calendar"></i> ${schedule.day} 
+                            <i class="far fa-clock" style="margin-left: 10px;"></i> 
+                            ${formatTime(schedule.startTime)} - ${formatTime(schedule.endTime)}
+                        </div>
+                    </div>
+                    <div class="actions">
+                        <button class="btn-danger" onclick="deleteSchedule(${schedule.id})">
+                            <i class="fas fa-trash"></i> Xóa
+                        </button>
+                    </div>
+                `;
+                scheduleItems.appendChild(scheduleElement);
+            });
+        }
+
+        // Hàm kiểm tra thông báo
+        function startNotificationChecker() {
+            // Kiểm tra mỗi phút
+            notificationCheckInterval = setInterval(() => {
+                if (!schedules || schedules.length === 0) return;
+                
+                const now = new Date();
+                const currentDay = getCurrentDayInVietnamese();
+                const currentTime = formatTime(now.getHours() + ':' + now.getMinutes());
+                
+                schedules.forEach(schedule => {
+                    if (schedule.day === currentDay && schedule.startTime === currentTime) {
+                        showBrowserNotification(`Đến giờ học: ${schedule.subject}`);
+                    }
+                });
+            }, 60000); // 1 phút
+        }
+
+        // Hàm hiển thị thông báo trình duyệt
+        function showBrowserNotification(message) {
+            // Kiểm tra xem trình duyệt có hỗ trợ thông báo không
+            if (!("Notification" in window)) {
+                console.log("Trình duyệt này không hỗ trợ thông báo trên desktop");
+                return;
+            }
+            
+            // Kiểm tra quyền thông báo
+            if (Notification.permission === "granted") {
+                // Tạo thông báo
+                const notification = new Notification("StudyWithMe", {
+                    body: message,
+                    icon: "/favicon.ico"
+                });
+                
+                // Phát âm thanh nếu được bật
+                if (document.getElementById('soundNotifications').checked) {
+                    playNotificationSound();
+                }
+            } else if (Notification.permission !== "denied") {
+                // Yêu cầu quyền
+                Notification.requestPermission().then(permission => {
+                    if (permission === "granted") {
+                        const notification = new Notification("StudyWithMe", {
+                            body: message,
+                            icon: "/favicon.ico"
+                        });
+                        
+                        if (document.getElementById('soundNotifications').checked) {
+                            playNotificationSound();
+                        }
+                    }
+                });
+            }
+            
+            // Hiển thị thông báo trong ứng dụng
+            showNotification(message);
+        }
+
+        // Hàm phát âm thanh thông báo
+        function playNotificationSound() {
+            const audio = new Audio("data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA");
+            audio.play().catch(e => console.log("Không thể phát âm thanh: ", e));
+        }
+
+        // Hàm kiểm tra thông báo
+        function testNotification() {
+            showBrowserNotification("Đây là thông báo kiểm tra từ StudyWithMe!");
+        }
+
+        // Hàm xử lý đăng xuất
+        function handleLogout() {
+            if (confirm('Bạn có chắc chắn muốn đăng xuất?')) {
+                showNotification('Đã đăng xuất');
+                // Trong ứng dụng thực tế, bạn sẽ chuyển hướng đến trang đăng nhập
+            }
+        }
+
+        // Hàm hiển thị thông báo trong ứng dụng
+        function showNotification(message, type = 'success') {
+            notification.textContent = message;
+            notification.className = 'notification';
+            if (type === 'error') {
+                notification.classList.add('error');
+            }
+            notification.style.display = 'block';
+            
+            setTimeout(() => {
+                notification.style.display = 'none';
+            }, 5000);
+        }
+
+        // Hàm định dạng thời gian
+        function formatTime(timeString) {
+            if (!timeString) return '';
+            
+            // Nếu timeString đã ở định dạng HH:MM
+            if (timeString.includes(':')) {
+                const [hours, minutes] = timeString.split(':');
+                return `${hours.padStart(2, '0')}:${minutes.padStart(2, '0')}`;
+            }
+            
+            return timeString;
+        }
+
+        // Hàm lấy ngày hiện tại bằng tiếng Việt
+        function getCurrentDayInVietnamese() {
+            const days = [
+                'Chủ nhật', 'Thứ 2', 'Thứ 3', 'Thứ 4', 'Thứ 5', 'Thứ 6', 'Thứ 7'
+            ];
+            const today = new Date().getDay();
+            return days[today];
+        }
+    </script>
+</body>
+</html>
